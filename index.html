@@ -8,6 +8,7 @@
 <meta name="author" content="Peter Mac (javaijafoi)">
 <meta name="theme-color" content="#ff77a8">
 <link rel="canonical" href="https://poesia.javaijafoi.dev/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pico Poetry">
 <meta property="og:locale" content="pt_BR">
@@ -20,7 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://poesia.javaijafoi.dev/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://poesia.javaijafoi.dev/#site","url":"https://poesia.javaijafoi.dev/","name":"Pico Poetry","description":"96 petiscos de poesia de Peter Mac em estilo PICO-8, para sortear e compartilhar como imagem.","inLanguage":"pt-BR","author":{"@id":"https://javaijafoi.dev/#peter"}},{"@type":"Person","@id":"https://javaijafoi.dev/#peter","name":"Peter Mac","alternateName":"javaijafoi","url":"https://javaijafoi.dev","sameAs":["https://github.com/javaijafoi"]},{"@type":"CollectionPage","name":"Poesias de Peter Mac","url":"https://poesia.javaijafoi.dev/","isPartOf":{"@id":"https://poesia.javaijafoi.dev/#site"},"author":{"@id":"https://javaijafoi.dev/#peter"},"inLanguage":"pt-BR","isBasedOn":"https://github.com/javaijafoi/pico-poetry"}]}</script>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,7 +31,8 @@
   <header class="top"><span>PICO POETRY</span><span id="num">000/096</span></header>
   <main class="stage">
     <section class="poem" id="poem" aria-live="polite">
-      <h1 id="title" class="chip"></h1>
+      <h1 class="sr-only">Pico Poetry: petiscos de poesia de Peter Mac em estilo pixel</h1>
+      <h2 id="title" class="chip" style="margin:.67em 0"></h2>
       <div id="body" class="verse"></div>
       <p class="by">— Peter Mac</p>
     </section>
