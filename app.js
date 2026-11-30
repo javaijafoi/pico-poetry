@@ -87,16 +87,16 @@ function draw() {
   const availH = H - y - 250, maxW = W - 2*M;
   const srcLines = p.b.split('\n').length;
   let size = 150, lines, lh, found = false;
-  for (; size >= 40; size -= 2) { lines = wrap(p.b, size + 'px VT323', maxW); lh = Math.round(size * .98); if (lines.length === srcLines && lines.length * lh <= availH) { found = true; break; } }
-  if (!found) for (size = 150; size >= 24; size -= 2) { lines = wrap(p.b, size + 'px VT323', maxW); lh = Math.round(size * .98); if (lines.length * lh <= availH) break; }
-  cx.font = size + 'px VT323'; cx.fillStyle = ink;
+  for (; size >= 40; size -= 2) { lines = wrap(p.b, size + "px 'Atkinson Hyperlegible Next'", maxW); lh = Math.round(size * .98); if (lines.length === srcLines && lines.length * lh <= availH) { found = true; break; } }
+  if (!found) for (size = 150; size >= 24; size -= 2) { lines = wrap(p.b, size + "px 'Atkinson Hyperlegible Next'", maxW); lh = Math.round(size * .98); if (lines.length * lh <= availH) break; }
+  cx.font = size + "px 'Atkinson Hyperlegible Next'"; cx.fillStyle = ink;
   const total = lines.length * lh; let ty = y + Math.max(0, (availH - total) / 2);
   lines.forEach(l => { cx.fillText(l, M, ty); ty += lh; });
-  cx.font = '46px VT323'; cx.globalAlpha = .8; cx.fillText('— Peter Mac', M, H - 190); cx.globalAlpha = 1;
+  cx.font = "38px 'Atkinson Hyperlegible Next'"; cx.globalAlpha = .8; cx.fillText('— Peter Mac', M, H - 190); cx.globalAlpha = 1;
   cx.font = '17px "Press Start 2P"'; cx.textAlign = 'center'; cx.globalAlpha = .85; cx.fillStyle = ink;
   cx.fillText(SITE, W/2, H - 112); cx.globalAlpha = 1; cx.textAlign = 'left';
 }
-async function ready() { try { await Promise.all([document.fonts.load('40px VT323'), document.fonts.load('20px "Press Start 2P"')]); } catch(e){} }
+async function ready() { try { await Promise.all([document.fonts.load("40px 'Atkinson Hyperlegible Next'"), document.fonts.load('20px "Press Start 2P"')]); } catch(e){} }
 const sw = (id, key) => { const el = $(id); el.innerHTML = ''; PAL.forEach(c => { const b = document.createElement('button'); b.style.background = c; b.setAttribute('aria-label', c); b.className = (key==='bg'?bg:ink) === c ? 'on' : ''; b.onclick = () => { if (key==='bg') bg = c; else ink = c; colorsChanged(); }; el.appendChild(b); }); };
 function colorsChanged() { store.set('pp-colors', JSON.stringify({bg, ink})); sw('swBg','bg'); sw('swInk','ink'); draw(); }
 const pr = $('presets'); PRESETS.forEach(([n, b, i]) => { const x = document.createElement('button'); x.textContent = n; x.style.background = b; x.style.color = i; x.onclick = () => { bg = b; ink = i; colorsChanged(); }; pr.appendChild(x); });
